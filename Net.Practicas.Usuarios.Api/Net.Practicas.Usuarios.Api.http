@@ -1,0 +1,6 @@
+@Net.Practicas.Usuarios.Api_HostAddress = http://localhost:5188
+
+GET {{Net.Practicas.Usuarios.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
