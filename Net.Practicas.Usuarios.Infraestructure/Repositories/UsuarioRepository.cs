@@ -44,9 +44,14 @@ namespace Net.Practicas.Usuarios.Infraestructure.Repositories
             }
             catch (DbUpdateException ex)
             {
-                if (ex.InnerException!.Message.Contains("SQLite Error 19: 'UNIQUE constraint failed"))
+                string[] duplicateMessages = {
+                    "UNIQUE constraint failed",
+                    "Cannot insert duplicate key row"
+                };
+
+                if (duplicateMessages.Any(m => ex.InnerException?.Message?.Contains(m) == true))
                 {
-                    throw new NombreNotUniqueException("El nombre del usuario ya se encuentra asociado a un registro.", ex.InnerException);
+                    throw new NombreNotUniqueException("El nombre del usuario ya se encuentra asociado a un registro.", ex.InnerException!);
                 }
 
                 throw;

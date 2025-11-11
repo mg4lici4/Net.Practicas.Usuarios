@@ -1,8 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Net.Practicas.Usuarios.Domain.Entities
 {
+    [Table("Usuario")]
     [Index(nameof(Nombre), IsUnique = true)]
     public class UsuarioEntity
     {
